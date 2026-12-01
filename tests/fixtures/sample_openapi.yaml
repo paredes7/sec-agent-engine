@@ -1,0 +1,158 @@
+openapi: 3.0.3
+info:
+  title: SecAgent Lab Vulnerable API
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000/
+security:
+  - BearerAuth: []
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          example: admin@secagent.local
+        password:
+          type: string
+          example: secret123
+    TimestampMixin:
+      type: object
+      required: [created_at]
+      properties:
+        created_at:
+          type: string
+          format: date-time
+    CreateOrderRequest:
+      allOf:
+        - $ref: "#/components/schemas/TimestampMixin"
+        - type: object
+          required: [product_id, quantity]
+          properties:
+            product_id:
+              type: integer
+            quantity:
+              type: integer
+            shipping_address:
+              type: object
+              properties:
+                city:
+                  type: string
+                zip_code:
+                  type: string
+    CreateCommentRequest:
+      type: object
+      required: [author, content]
+      properties:
+        author:
+          type: string
+        content:
+          type: string
+          description: Comentario público visible en el muro de producto.
+    CategoryNode:
+      type: object
+      properties:
+        name:
+          type: string
+        parent:
+          $ref: "#/components/schemas/CategoryNode"
+
+paths:
+  /api/orders/{order_id}:
+    parameters:
+      - name: order_id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Consultar orden por identificador
+      responses:
+        "200":
+          description: Orden encontrada
+
+  /api/products/search:
+    get:
+      summary: Buscar productos por término
+      security: []
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Término de búsqueda libre del catálogo.
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: Lista de productos
+
+  /api/comments:
+    get:
+      summary: Listar comentarios del muro
+      security: []
+      responses:
+        "200":
+          description: Comentarios publicados
+    post:
+      summary: Publicar un nuevo comentario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCommentRequest"
+      responses:
+        "201":
+          description: Comentario guardado
+
+  /api/categories:
+    get:
+      summary: Árbol de categorías
+      security: []
+      responses:
+        "200":
+          description: Categorías
+
+  /api/orders:
+    post:
+      summary: Crear una nueva orden de compra
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrderRequest"
+      responses:
+        "201":
+          description: Orden creada
+
+  /auth/login:
+    post:
+      summary: Autenticación de usuario y emisión de JWT
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Token JWT emitido

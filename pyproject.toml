@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v --strict-markers"
+markers = [
+    "unit: Pruebas unitarias rápidas en memoria sin tráfico de red",
+    "integration: Pruebas de integración entre módulos o con laboratorio Docker",
+]

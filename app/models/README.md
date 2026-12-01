@@ -10,15 +10,11 @@ Define las entidades y modelos de datos canónicos compartidos por todo el siste
 
 ---
 
-## Responsabilidades
-* Validar estrictamente las entradas y salidas entre módulos en tiempo de ejecución.
-* Estandarizar la representación de endpoints, parámetros y dependencias de autenticación.
-* Definir la estructura de métricas de línea base (*Baseline*) y estado de WAF.
-* Modelar los hallazgos de seguridad, niveles de certeza (*Confidence Scoring*), códigos CWE/CVSS y el reporte final.
+## Organización Modular
 
----
-
-## Archivos Previstos
-* `endpoint.py`: `ParameterDefinition`, `AuthDependency`, `EndpointDefinition`.
-* `baseline.py`: `BaselineMetrics` (latencia, tamaño, hash estructural, detección WAF).
-* `vulnerability.py`: `ConfidenceScore`, `VulnerabilityFinding`, `ScanReport`.
+| Elemento | Módulo / Alcance | Descripción |
+| :--- | :--- | :--- |
+| [`enums.py`](./enums.py) | Transversal | Enumeraciones base (`HttpMethod`, `ParameterLocation`, `AuthType`, `SourceFormat`). |
+| [`context/`](./context/README.md) | Módulo 1 | Modelos de contexto de API (`ParameterDefinition`, `AuthDependency`, `DependencyEdge`, `EndpointDefinition`, `ApiContextSpec`). |
+| `baseline.py` *(previsto)* | Módulo 2 | Esquemas de métricas de línea base y estado WAF (`BaselineMetrics`). |
+| `vulnerability.py` *(previsto)* | Módulo 5 | Modelos de hallazgos, matriz de certeza (`ConfidenceScore`) y reporte final (`ScanReport`). |

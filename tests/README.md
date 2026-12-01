@@ -1,24 +1,46 @@
+* [ ] 
+
 # `tests/` — Suite de Pruebas Automatizadas
 
 ## Propósito
-Aloja las pruebas unitarias, pruebas de integración y artefactos de muestra (contratos OpenAPI ficticios y respuestas simuladas) para validar la calidad, determinismo y estabilidad de cada módulo de **`sec-agent-engine`** de forma aislada y reproducible.
+
+* [ ] 
 
 ---
 
-## Estrategia de Pruebas
-1. **Pruebas Unitarias Puras (`parsers`, `models`, `guardrails`):**
-   * Validación de lectura OpenAPI y construcción de grafo sin dependencias de red.
-   * Verificación estricta de que los *guardrails* rechazan payloads destructivos (`DROP`, `DELETE`, etc.).
-2. **Pruebas con Mocks HTTP (`core`, `verifiers`):**
-   * Simulación de respuestas del servidor con `respx` o `httpx.MockTransport` para validar el cálculo de *Baseline*, detección WAF y algoritmos diferenciales booleanos/temporales.
-3. **Pruebas de Integración de Laboratorio:**
-   * Validación controlada contra entornos vulnerables de prueba (OWASP Juice Shop / DVWA en Docker).
+## Estructura Profesional de la Suite
+
+```text
+tests/
+├── conftest.py                      # Fixtures globales de pytest
+├── fixtures/                        # Contratos y artefactos estáticos de prueba
+│   ├── sample_openapi.yaml
+│   └── sample_endpoints.md
+└── unit/                            # Pruebas unitarias rápidas en memoria
+    ├── models/
+    │   └── test_context_models.py   # Validación y normalización Pydantic
+    └── parsers/
+        ├── test_ref_resolver.py     # Resolución $ref, allOf, RFC 6901 y ciclos
+        ├── test_dependency_graph.py # Grafo auth, recursos {id}, Stored XSS y Kahn
+        ├── test_openapi_parser.py   # Parser OpenAPI YAML/JSON
+        ├── test_markdown_parser.py  # Parser Markdown y alias de columnas
+        └── test_context_loader.py   # Fachada única load_api_context
+```
 
 ---
 
-## Archivos Previstos
-* `sample_openapi.yaml`: Contrato OpenAPI de prueba para validar el Módulo 1.
-* `test_parser.py`: Pruebas unitarias del parser y grafo de dependencias.
-* `test_baseline.py`: Pruebas del cliente HTTP, línea base y detección de WAF.
-* `test_verifiers.py`: Pruebas de *guardrails*, SQLi diferencial y XSS.
-* `test_api.py`: Pruebas de integración sobre los endpoints de FastAPI.
+## Comandos de Ejecución
+
+Desde la raíz de `sec-agent-engine`:
+
+* [ ] 
+  ```powershell
+  # Ejecutar toda la suite
+  .\.venv\Scripts\python.exe -m pytest
+
+  # Ejecutar solo pruebas unitarias
+  .\.venv\Scripts\python.exe -m pytest -m unit
+
+  # Ejecutar pruebas de un subpaquete específico
+  .\.venv\Scripts\python.exe -m pytest tests/unit/parsers
+  ```

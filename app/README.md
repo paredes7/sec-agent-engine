@@ -15,6 +15,7 @@ Contiene la implementación productiva en **Python** del microservicio `sec-agen
 | [`verifiers/`](./verifiers/README.md) | Módulo 3 | Algoritmos deterministas para SQLi, XSS (`Playwright`), *guardrails* y *scoring*. |
 | [`agent/`](./agent/README.md) | Módulo 4 | Orquestador cognitivo **ReAct**, memoria de sesión y herramientas LLM. |
 | [`api/`](./api/README.md) | Módulo 5 | Endpoints REST en **FastAPI**, monitoreo y exportación de reportes. |
+| [`utils/`](./utils/README.md) | Transversal | Diccionarios compartidos y utilidades reutilizables entre módulos. |
 
 ---
 

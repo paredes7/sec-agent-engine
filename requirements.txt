@@ -1,0 +1,6 @@
+# Dependencias - Módulo 1 (Ingesta de Contexto y Contratos de Datos)
+pydantic>=2.7.0
+pyyaml>=6.0.1
+
+# Pruebas unitarias
+pytest>=8.0.0
