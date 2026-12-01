@@ -1,0 +1,25 @@
+# `app/parsers/` — Módulo 1: Ingesta de Contexto y Grafo de Estado
+
+## Propósito
+Implementa la lógica de **análisis estático y contextual** encargada de leer especificaciones técnicas de aplicaciones web (**OpenAPI 3.0/3.1 en YAML/JSON** o tablas en **Markdown**) y convertirlas en estructuras operables y ordenadas para la auditoría.
+
+---
+
+## Responsabilidades
+* Deserializar de forma segura contratos OpenAPI (`yaml.safe_load` / `json`).
+* Extraer rutas, métodos HTTP, parámetros (`query`, `path`, `header`, `body`), tipos de datos, restricciones y descripciones semánticas.
+* **Grafo de Dependencias y Estado (*Stateful Scanning*):**
+  * Identificar endpoints de autenticación (`/auth/login`, esquemas Bearer/API Key/Cookies).
+  * Resolver dependencias previas entre rutas (ej. crear un recurso antes de auditar su consulta por ID).
+
+---
+
+## Dependencias y Límites
+* **Depende de:** `app/models/` (`EndpointDefinition`).
+* **No realiza tráfico de red:** Este módulo opera 100% en memoria sobre archivos de entrada de forma determinista.
+
+---
+
+## Archivos Previstos
+* `openapi_parser.py`: Lector principal de especificaciones OpenAPI y constructor del grafo de dependencias.
+* `markdown_parser.py`: Lector complementario para documentación de endpoints en formato Markdown.
