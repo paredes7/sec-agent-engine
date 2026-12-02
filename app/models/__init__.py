@@ -1,6 +1,14 @@
 """Modelos de dominio y contratos de datos Pydantic."""
 
 from app.models.agent import AgentDecision, ReActStep, ScanSummary
+from app.models.api import (
+    HealthResponse,
+    ScanCreateRequest,
+    ScanCreateResponse,
+    ScanJobRecord,
+    ScanJobState,
+    ScanStatusResponse,
+)
 from app.models.baseline import BaselineMetrics, HttpResponseSnapshot, WafStatus
 from app.models.context import (
     ApiContextSpec,
@@ -32,11 +40,17 @@ __all__ = [
     "ConfidenceScore",
     "DependencyEdge",
     "EndpointDefinition",
+    "HealthResponse",
     "HttpMethod",
     "HttpResponseSnapshot",
     "ParameterDefinition",
     "ParameterLocation",
     "ReActStep",
+    "ScanCreateRequest",
+    "ScanCreateResponse",
+    "ScanJobRecord",
+    "ScanJobState",
+    "ScanStatusResponse",
     "ScanSummary",
     "SeverityLevel",
     "SourceFormat",

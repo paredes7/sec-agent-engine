@@ -40,6 +40,10 @@ tests/
         ├── test_session_memory.py        # Memoria contextual SGBD, WAF y deduplicación
         ├── test_tools_and_llm.py         # Registro de herramientas, guardrails y adaptadores LLM
         └── test_orchestrator.py          # Ciclo ReAct completo y evasión adaptativa WAF
+    └── mcp/
+        └── test_mcp_server.py            # Registro de herramientas MCPServer y handlers
+    └── api/
+        └── test_scans_api.py             # Endpoints FastAPI (/health, /scans, /upload, /cancel)
 ```
 
 ---

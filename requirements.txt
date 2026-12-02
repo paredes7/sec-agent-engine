@@ -12,6 +12,13 @@ playwright>=1.45.0
 pydantic-settings>=2.2.0
 google-genai>=1.0.0
 
+# Adaptador MCP (Model Context Protocol Server v2)
+mcp>=2.0.0
+
+# Módulo 5: Microservicio REST
+fastapi>=0.115.0
+uvicorn>=0.30.0
+
 # Pruebas unitarias y asíncronas
 pytest>=8.0.0
 pytest-asyncio>=0.23.0

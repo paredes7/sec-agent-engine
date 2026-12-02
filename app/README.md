@@ -15,10 +15,11 @@ Contiene la implementación productiva en **Python** del microservicio `sec-agen
 | [`verifiers/`](./verifiers/README.md) | Módulo 3 | Algoritmos deterministas para SQLi, XSS (`Playwright`), *guardrails* y *scoring*. |
 | [`agent/`](./agent/README.md) | Módulo 4 | Orquestador cognitivo **ReAct**, memoria de sesión y herramientas LLM. |
 | [`api/`](./api/README.md) | Módulo 5 | Endpoints REST en **FastAPI**, monitoreo y exportación de reportes. |
+| [`mcp/`](./mcp/README.md) | Adaptador MCP | Servidor **Model Context Protocol** que expone herramientas deterministas a clientes IA externos. |
 | [`utils/`](./utils/README.md) | Transversal | Diccionarios compartidos y utilidades reutilizables entre módulos. |
 
 ---
 
 ## Archivos Raíz
-* `main.py` *(previsto - Módulo 5)*: Punto de entrada ASGI (`uvicorn`) que inicializa FastAPI, middlewares y ciclo de vida del servicio.
+* [`main.py`](./main.py): Punto de entrada ASGI (`uvicorn`) que inicializa FastAPI, middlewares CORS, routers y ciclo de vida (`lifespan`).
 * [`config.py`](./config.py): Gestión centralizada de variables de entorno, límites de concurrencia, proveedor LLM y parámetros de verificación.

@@ -19,4 +19,4 @@ Define las entidades y modelos de datos canónicos compartidos por todo el siste
 | [`baseline/`](./baseline/README.md) | Módulo 2 | Esquemas de instantánea HTTP, detección WAF y métricas de línea base (`HttpResponseSnapshot`, `WafStatus`, `BaselineMetrics`). |
 | [`findings/`](./findings/README.md) | Módulo 3 | Modelos de certeza (`ConfidenceScore`), evidencias reproducibles (`VerificationEvidence`) y hallazgos (`VulnerabilityFinding`, `VerificationOutcome`). |
 | [`agent/`](./agent/README.md) | Módulo 4 | Modelos de decisión (`AgentDecision`), traza ReAct (`ReActStep`) y resumen consolidado (`ScanSummary`). |
-| `report.py` *(previsto)* | Módulo 5 | Contenedor REST de ciclo de vida y estado de trabajos (`ScanJobStatus`). |
+| [`api/`](./api/README.md) | Módulo 5 | DTOs REST (`ScanCreateRequest`, `ScanJobState`, `ScanStatusResponse`, `HealthResponse`). |
