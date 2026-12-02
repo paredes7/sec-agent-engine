@@ -19,6 +19,6 @@ Contiene la implementación productiva en **Python** del microservicio `sec-agen
 
 ---
 
-## Archivos Raíz Previstos
-* `main.py`: Punto de entrada ASGI (`uvicorn`) que inicializa FastAPI, middlewares y ciclo de vida del servicio.
-* `config.py`: Gestión centralizada de variables de entorno, límites de concurrencia, umbrales de certeza y credenciales LLM.
+## Archivos Raíz
+* `main.py` *(previsto - Módulo 5)*: Punto de entrada ASGI (`uvicorn`) que inicializa FastAPI, middlewares y ciclo de vida del servicio.
+* [`config.py`](./config.py): Gestión centralizada de variables de entorno, límites de concurrencia, proveedor LLM y parámetros de verificación.

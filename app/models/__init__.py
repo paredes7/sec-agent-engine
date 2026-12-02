@@ -1,5 +1,6 @@
 """Modelos de dominio y contratos de datos Pydantic."""
 
+from app.models.agent import AgentDecision, ReActStep, ScanSummary
 from app.models.baseline import BaselineMetrics, HttpResponseSnapshot, WafStatus
 from app.models.context import (
     ApiContextSpec,
@@ -22,6 +23,7 @@ from app.models.findings import (
 
 __all__ = [
     "AffectedParameter",
+    "AgentDecision",
     "ApiContextSpec",
     "AuthDependency",
     "AuthType",
@@ -34,6 +36,8 @@ __all__ = [
     "HttpResponseSnapshot",
     "ParameterDefinition",
     "ParameterLocation",
+    "ReActStep",
+    "ScanSummary",
     "SeverityLevel",
     "SourceFormat",
     "VerificationEvidence",
