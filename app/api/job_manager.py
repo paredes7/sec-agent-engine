@@ -133,6 +133,7 @@ class ScanJobManager:
             record.status_info.status = ScanJobState.CANCELLED
             record.status_info.error = "Auditoría cancelada por solicitud del cliente."
             record.status_info.updated_at = utc_now()
+            raise
         except Exception as exc:
             record.status_info.status = ScanJobState.FAILED
             record.status_info.error = str(exc)
