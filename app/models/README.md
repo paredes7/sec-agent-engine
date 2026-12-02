@@ -16,5 +16,5 @@ Define las entidades y modelos de datos canónicos compartidos por todo el siste
 | :--- | :--- | :--- |
 | [`enums.py`](./enums.py) | Transversal | Enumeraciones base (`HttpMethod`, `ParameterLocation`, `AuthType`, `SourceFormat`). |
 | [`context/`](./context/README.md) | Módulo 1 | Modelos de contexto de API (`ParameterDefinition`, `AuthDependency`, `DependencyEdge`, `EndpointDefinition`, `ApiContextSpec`). |
-| `baseline.py` *(previsto)* | Módulo 2 | Esquemas de métricas de línea base y estado WAF (`BaselineMetrics`). |
+| [`baseline/`](./baseline/README.md) | Módulo 2 | Esquemas de instantánea HTTP, detección WAF y métricas de línea base (`HttpResponseSnapshot`, `WafStatus`, `BaselineMetrics`). |
 | `vulnerability.py` *(previsto)* | Módulo 5 | Modelos de hallazgos, matriz de certeza (`ConfidenceScore`) y reporte final (`ScanReport`). |

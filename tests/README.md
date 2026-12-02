@@ -1,10 +1,7 @@
-* [ ] 
-
 # `tests/` — Suite de Pruebas Automatizadas
 
 ## Propósito
-
-* [ ] 
+Aloja las pruebas unitarias, pruebas de integración y artefactos de prueba (*fixtures*) organizados de manera espejo respecto a `app/` para garantizar la calidad y el determinismo de cada módulo de **`sec-agent-engine`**.
 
 ---
 
@@ -12,19 +9,26 @@
 
 ```text
 tests/
-├── conftest.py                      # Fixtures globales de pytest
-├── fixtures/                        # Contratos y artefactos estáticos de prueba
+├── conftest.py                           # Fixtures globales de pytest
+├── fixtures/                             # Contratos y artefactos estáticos de prueba
 │   ├── sample_openapi.yaml
 │   └── sample_endpoints.md
-└── unit/                            # Pruebas unitarias rápidas en memoria
+└── unit/                                 # Pruebas unitarias rápidas en memoria
     ├── models/
-    │   └── test_context_models.py   # Validación y normalización Pydantic
-    └── parsers/
-        ├── test_ref_resolver.py     # Resolución $ref, allOf, RFC 6901 y ciclos
-        ├── test_dependency_graph.py # Grafo auth, recursos {id}, Stored XSS y Kahn
-        ├── test_openapi_parser.py   # Parser OpenAPI YAML/JSON
-        ├── test_markdown_parser.py  # Parser Markdown y alias de columnas
-        └── test_context_loader.py   # Fachada única load_api_context
+    │   ├── test_context_models.py        # Modelos del Módulo 1
+    │   └── test_baseline_models.py       # Modelos del Módulo 2
+    ├── parsers/
+    │   ├── test_ref_resolver.py          # Resolución $ref, allOf, RFC 6901 y ciclos
+    │   ├── test_dependency_graph.py      # Grafo auth, recursos {id}, Stored XSS y Kahn
+    │   ├── test_openapi_parser.py        # Parser OpenAPI YAML/JSON
+    │   ├── test_markdown_parser.py       # Parser Markdown y alias de columnas
+    │   └── test_context_loader.py        # Fachada única load_api_context
+    └── core/
+        ├── test_waf_detector.py          # Firmas WAF y backoff ante 429
+        ├── test_request_builder.py       # Construcción de URL, headers y JSON anidado
+        ├── test_http_client.py           # Cliente HTTPX asíncrono con MockTransport
+        ├── test_body_normalizer.py       # Limpieza de ruido dinámico (UUID/fechas/CSRF)
+        └── test_baseline_collector.py    # Calibración estadística de línea base
 ```
 
 ---
@@ -33,14 +37,13 @@ tests/
 
 Desde la raíz de `sec-agent-engine`:
 
-* [ ] 
-  ```powershell
-  # Ejecutar toda la suite
-  .\.venv\Scripts\python.exe -m pytest
+```powershell
+# Ejecutar toda la suite (Módulo 1 + Módulo 2)
+.\.venv\Scripts\python.exe -m pytest
 
-  # Ejecutar solo pruebas unitarias
-  .\.venv\Scripts\python.exe -m pytest -m unit
+# Ejecutar solo pruebas del Módulo 2 (core)
+.\.venv\Scripts\python.exe -m pytest tests/unit/core
 
-  # Ejecutar pruebas de un subpaquete específico
-  .\.venv\Scripts\python.exe -m pytest tests/unit/parsers
-  ```
+# Ejecutar solo pruebas unitarias
+.\.venv\Scripts\python.exe -m pytest -m unit
+```

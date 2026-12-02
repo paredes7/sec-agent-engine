@@ -1,6 +1,13 @@
-# Dependencias - Módulo 1 (Ingesta de Contexto y Contratos de Datos)
+# Módulo 1: Ingesta de Contexto y Contratos de Datos
 pydantic>=2.7.0
 pyyaml>=6.0.1
 
-# Pruebas unitarias
+# Módulo 2: Motor HTTP Asíncrono
+httpx>=0.27.0
+
+# Módulo 3: Verificación Dinámica DOM (XSS)
+playwright>=1.45.0
+
+# Pruebas unitarias y asíncronas
 pytest>=8.0.0
+pytest-asyncio>=0.23.0

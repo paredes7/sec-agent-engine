@@ -5,25 +5,16 @@ Centraliza toda la comunicación de red con la aplicación objetivo bajo prueba.
 
 ---
 
-## Responsabilidades
-* Gestionar sesiones HTTP/HTTPS asíncronas mediante **`httpx.AsyncClient`** con *connection pooling*, timeouts configurables y control de concurrencia (`asyncio.Semaphore`).
-* **Calibración de Línea Base (*Baseline*):** Enviar peticiones legítimas previas por cada endpoint para capturar:
-  * Código HTTP esperado.
-  * Latencia promedio en reposo ($\Delta t_{\text{base}}$).
-  * Longitud del cuerpo y firma estructural de respuesta.
-* **Detección de WAF y Ritmo Adaptativo (*Adaptive Throttling*):**
-  * Inspeccionar cabeceras de defensa (Cloudflare, ModSecurity, AWS WAF).
-  * Aplicar retroceso exponencial con fluctuación aleatoria (*exponential backoff + jitter*) ante respuestas `429 Too Many Requests` o `403 Forbidden`.
-
----
-
 ## Dependencias y Límites
-* **Depende de:** `app/models/` (`EndpointDefinition`, `BaselineMetrics`).
+* **Depende de:** `app/models/` (`EndpointDefinition`, `HttpResponseSnapshot`, `WafStatus`, `BaselineMetrics`) y `app/utils/` (`WAF_HEADER_SIGNATURES`, `WAF_BODY_SIGNATURES`).
 * **No interpreta vulnerabilidades:** Solo transporta peticiones, mide métricas y reporta el estado de la red/WAF.
 
 ---
 
-## Archivos Previstos
-* `http_client.py`: Cliente HTTPX asíncrono resiliente con soporte de reintentos y *throttling*.
-* `baseline_collector.py`: Algoritmo de muestreo y cálculo de métricas base.
-* `waf_detector.py`: Identificación de firmas WAF y cálculo de retardos recomendados.
+## Organización Modular
+* [`exceptions.py`](./exceptions.py): Excepciones del motor HTTP (`CoreModuleError`, `RequestBuildError`, `HttpTransportError`).
+* [`waf_detector.py`](./waf_detector.py): Detección de firmas WAF, rate limits (`429`) y cálculo de *exponential backoff + jitter*.
+* [`request_builder.py`](./request_builder.py): Construcción determinista de URL, parámetros y cuerpos JSON/Form desde `EndpointDefinition`.
+* [`http_client.py`](./http_client.py): Cliente `httpx.AsyncClient` resiliente con semáforos, medición de latencia y reintentos adaptativos.
+* [`body_normalizer.py`](./body_normalizer.py): Limpieza de ruido dinámico (UUIDs, fechas ISO, nonces CSRF) y hash SHA-256 reutilizable.
+* [`baseline_collector.py`](./baseline_collector.py): Generador de datos benignos y calibrador estadístico ($\mu$, $\sigma$) de `BaselineMetrics`.

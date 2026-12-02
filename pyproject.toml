@@ -2,6 +2,8 @@
 pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "-v --strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
     "unit: Pruebas unitarias rápidas en memoria sin tráfico de red",
     "integration: Pruebas de integración entre módulos o con laboratorio Docker",
