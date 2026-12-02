@@ -16,19 +16,25 @@ tests/
 └── unit/                                 # Pruebas unitarias rápidas en memoria
     ├── models/
     │   ├── test_context_models.py        # Modelos del Módulo 1
-    │   └── test_baseline_models.py       # Modelos del Módulo 2
+    │   ├── test_baseline_models.py       # Modelos del Módulo 2
+    │   └── test_finding_models.py        # Modelos del Módulo 3 (Certeza y Hallazgos)
     ├── parsers/
     │   ├── test_ref_resolver.py          # Resolución $ref, allOf, RFC 6901 y ciclos
     │   ├── test_dependency_graph.py      # Grafo auth, recursos {id}, Stored XSS y Kahn
     │   ├── test_openapi_parser.py        # Parser OpenAPI YAML/JSON
     │   ├── test_markdown_parser.py       # Parser Markdown y alias de columnas
     │   └── test_context_loader.py        # Fachada única load_api_context
-    └── core/
-        ├── test_waf_detector.py          # Firmas WAF y backoff ante 429
-        ├── test_request_builder.py       # Construcción de URL, headers y JSON anidado
-        ├── test_http_client.py           # Cliente HTTPX asíncrono con MockTransport
-        ├── test_body_normalizer.py       # Limpieza de ruido dinámico (UUID/fechas/CSRF)
-        └── test_baseline_collector.py    # Calibración estadística de línea base
+    ├── core/
+    │   ├── test_waf_detector.py          # Firmas WAF y backoff ante 429
+    │   ├── test_request_builder.py       # Construcción de URL, headers y JSON anidado
+    │   ├── test_http_client.py           # Cliente HTTPX asíncrono con MockTransport
+    │   ├── test_body_normalizer.py       # Limpieza de ruido dinámico (UUID/fechas/CSRF)
+    │   └── test_baseline_collector.py    # Calibración estadística de línea base
+    └── verifiers/
+        ├── test_guardrails.py            # Guardrails éticos SQLi y XSS
+        ├── test_curl_builder.py          # Generador curl reproducible
+        ├── test_sqli_verifier.py         # Error-Based, Boolean Differential y Time-Based
+        └── test_xss_verifier.py          # Contextos XSS, CSP, JSON FP y Stored XSS
 ```
 
 ---
@@ -38,11 +44,11 @@ tests/
 Desde la raíz de `sec-agent-engine`:
 
 ```powershell
-# Ejecutar toda la suite (Módulo 1 + Módulo 2)
+# Ejecutar toda la suite (Módulos 1, 2 y 3)
 .\.venv\Scripts\python.exe -m pytest
 
-# Ejecutar solo pruebas del Módulo 2 (core)
-.\.venv\Scripts\python.exe -m pytest tests/unit/core
+# Ejecutar solo pruebas del Módulo 3 (verifiers)
+.\.venv\Scripts\python.exe -m pytest tests/unit/verifiers
 
 # Ejecutar solo pruebas unitarias
 .\.venv\Scripts\python.exe -m pytest -m unit

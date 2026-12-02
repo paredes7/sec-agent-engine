@@ -9,18 +9,36 @@ from app.models.context import (
     ParameterDefinition,
 )
 from app.models.enums import AuthType, HttpMethod, ParameterLocation, SourceFormat
+from app.models.findings import (
+    AffectedParameter,
+    ConfidenceLevel,
+    ConfidenceScore,
+    SeverityLevel,
+    VerificationEvidence,
+    VerificationOutcome,
+    VulnerabilityFinding,
+    VulnerabilityType,
+)
 
 __all__ = [
+    "AffectedParameter",
     "ApiContextSpec",
     "AuthDependency",
     "AuthType",
     "BaselineMetrics",
+    "ConfidenceLevel",
+    "ConfidenceScore",
     "DependencyEdge",
     "EndpointDefinition",
     "HttpMethod",
     "HttpResponseSnapshot",
     "ParameterDefinition",
     "ParameterLocation",
+    "SeverityLevel",
     "SourceFormat",
+    "VerificationEvidence",
+    "VerificationOutcome",
+    "VulnerabilityFinding",
+    "VulnerabilityType",
     "WafStatus",
 ]
