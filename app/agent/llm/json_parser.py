@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from app.agent.exceptions import AgentLLMError
 from app.models import AgentDecision
 
-_CODE_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
+_CODE_FENCE_RE = re.compile(r"(?:^```(?:json)?\s*)|(?:\s*```$)", re.IGNORECASE)
 
 
 def parse_agent_decision_json(raw_text: str) -> AgentDecision:
